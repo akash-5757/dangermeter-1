@@ -1,5 +1,4 @@
 import math
-from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 from groq import Groq
@@ -123,9 +122,6 @@ st.markdown(
         font-size: .9rem;
         margin-top: .25rem;
     }
-    .subtle {
-        color: #627083;
-    }
     .chat-box {
         height: 320px;
         overflow: auto;
@@ -143,11 +139,6 @@ st.markdown(
         background: linear-gradient(145deg, #ff4257, #ff7d8a);
         color: white;
         margin-left: 2rem;
-    }
-    .sound-note {
-        font-size: .82rem;
-        color: #627083;
-        margin-top: .35rem;
     }
     @media (max-width: 900px) {
         .stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -195,16 +186,8 @@ def compute_charger(battery, drive_mode, weather):
     return f"{eta} min", name
 
 def danger_audio_html(token: int):
-    svg = """
-    <svg xmlns='http://www.w3.org/2000/svg' width='80' height='20'>
-      <polyline points='0,10 10,2 20,18 30,2 40,18 50,2 60,18 70,2 80,10' fill='none' stroke='white' stroke-width='2'/>
-    </svg>
-    """.strip().replace("\n", "")
     return f"""
     <div id="danger-audio-{token}">
-      <audio autoplay>
-        <source src="data:audio/wav;base64,UklGRlQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YTAAAAA=" type="audio/wav">
-      </audio>
       <script>
       (() => {{
         const AudioContextRef = window.AudioContext || window.webkitAudioContext;
@@ -227,7 +210,7 @@ def danger_audio_html(token: int):
           osc.start(now + offset);
           osc.stop(now + offset + 0.12);
         }});
-      })();
+      }})();
       </script>
     </div>
     """
